@@ -1,103 +1,113 @@
-<!-- Minimal profile README with personal info and contribution snake -->
-<p align="center">
-  <img src="Images/Banner.png" width="800" alt="Nguyen Nhat Bang - AI Engineer" />
-</p>
-
-<img src="Images/me.jpg" align="right" width="250" />
-
-My name is Nguyễn Nhật Bằng, and I go by `nhatbangweb`  While I am just starting my professional career, I have been passionately learning how to build intelligent agents and automation systems.
-
-I am currently an IT student and an **AI Engineering & Data Scientist Intern**, focusing heavily on building my skills in workflow automation, data infrastructure, and exploring AI-native solutions. I love tinkering with practical software and setting up self-hosted server architectures out of my own interest to continuously learn and grow.
- 
-If you're curious about how I organize things, I actually "vibed out" and built my own task management tool at [Taskin](https://taskmanage.pp.ua) for my personal daily use. You can also see more of my work on my [personal blog](https://lilkremxxxx.github.io/nhatbang/).
-
-
----
-
-## Latest Blog Posts
-<!-- BLOG-POST-LIST:START -->
-- [Health Care](https://lilkremxxxx.github.io/nhatbang/)
-<!-- BLOG-POST-LIST:END -->
-
----
-
-## Statistics
-
-<p align="center">
-  <img src="assets/github-stats.svg" alt="Lilkremxxxx GitHub Stats" />
-</p>
-
-<!-- GitHub Contribution Snake -->
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake.svg" />
-  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake.svg" />
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
+  <img src="assets/hero.svg" width="100%" alt="Nguyễn Nhật Bằng, AI Engineer. LLM systems, computer vision, speech and FastAPI services. Available for new opportunities.">
 </picture>
+</p>
 
----
+I build AI products end to end: mock interviews with 400+ registered users, stock forecasts checked against real results, and two accepted papers.
 
-## Let's Connect
+<a href="https://lilkremxxxx.github.io"><img src="assets/btn-portfolio.svg" height="40" alt="View portfolio"></a>
+<a href="https://lilkremxxxx.github.io/Nguyen_Nhat_Bang_AI_Engineer.pdf"><img src="assets/btn-cv.svg" height="40" alt="CV (PDF)"></a>
+<a href="https://www.linkedin.com/in/nhatbang/"><img src="assets/btn-linkedin.svg" height="40" alt="LinkedIn"></a>
+<a href="mailto:nhatbang.work@gmail.com"><img src="assets/btn-email.svg" height="40" alt="Email"></a>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nhatbang/?skipRedirect=true)
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/_nnb14_/)
-[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Lilkremxxxx)
+## Projects
 
+<a href="https://github.com/Lilkremxxxx/Finstar"><img src="assets/finstar.webp" align="left" width="410" alt="FinSTAR: a tablet and a phone showing a stock forecast"></a>
 
-## Skills & Expertise
+### [FinSTAR](https://github.com/Lilkremxxxx/Finstar)
 
-<table>
-  <tr>
-    <td valign="top" width="50%">
+Forecasts whether 48 HOSE stocks beat or lag the market over 5 sessions, with Vietnamese explanations.
 
-**🛠️ Databases & Automation**
-<br/>
-[![PostgreSQL](https://img.shields.io/badge/postgresql-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![ScyllaDB](https://img.shields.io/badge/scylladb-6CD5E7?style=for-the-badge&logo=scylladb&logoColor=black)](https://www.scylladb.com/)
-[![n8n](https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)](https://n8n.io/)
+**79,676** stock-days of data<br>
+`Python` `PyTorch` `LightGBM` `Qwen2.5` `LoRA`<br>
+[Read the write-up](https://lilkremxxxx.github.io/blog/finstar)
 
+<br clear="both">
 
-<br/>
+<a href="https://github.com/Lilkremxxxx/Invera-AI_Interview_Practice_Platform"><img src="assets/invera.webp" align="left" width="410" alt="Invera: a tablet and a phone showing a mock interview"></a>
 
-**☁️ Cloud & Infrastructure**
-<br/>
-[![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
-[![Azure](https://img.shields.io/badge/azure-%230089D6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://azure.microsoft.com/)
-[![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+### [Invera](https://github.com/Lilkremxxxx/Invera-AI_Interview_Practice_Platform)
 
+AI mock interviews with LLM scoring.
 
-</td>
-<td valign="top" width="50%">
+**400+** registered users<br>
+**< 300 ms** p95 latency of speech-to-text<br>
+`Python` `FastAPI` `DeepSeek` `Vosk` `MediaPipe`<br>
+[Try it live](https://invera.pp.ua)
 
-**💻 Languages & Frameworks**
-<br/>
-[![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)](https://www.python.org/)
-[![C++](https://img.shields.io/badge/c++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
+<br clear="both">
 
+<a href="https://github.com/Lilkremxxxx/Verba-AI-Meeting-Recognition"><img src="assets/verba.webp" align="left" width="410" alt="Verba: a tablet and a phone showing a meeting upload"></a>
 
-<br/>
+### [Verba](https://github.com/Lilkremxxxx/Verba-AI-Meeting-Recognition)
 
-**🤖 AI & Machine Learning & Deep Learning**
-<br/>
-[![PyTorch](https://img.shields.io/badge/pytorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![TensorFlow](https://img.shields.io/badge/tensorflow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
-[![Keras](https://img.shields.io/badge/keras-D00000?style=for-the-badge&logo=keras&logoColor=white)](https://keras.io/)
-[![RAG](https://img.shields.io/badge/RAG-4B5563?style=for-the-badge&logoColor=white)](#)
-[![Vector Search](https://img.shields.io/badge/vector_search-0F766E?style=for-the-badge&logoColor=white)](#)
-[![LangGraph](https://img.shields.io/badge/langgraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://www.langchain.com/langgraph)
+Turns meeting audio into an edited transcript, then a summary with decisions, tasks and deadlines.
 
-<br/>
+`Python` `FastAPI` `PostgreSQL` `PhoWhisper` `Gemini`
 
-**🛠️ Other Tools**
-<br/>
-[![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
+<br clear="both">
 
+<a href="https://github.com/Lilkremxxxx/Your_own_stream_deck"><img src="assets/deck.webp" align="left" width="410" alt="Deck: a tablet and a phone showing buttons that control a PC"></a>
 
-<br/>
+### [Deck](https://github.com/Lilkremxxxx/Your_own_stream_deck)
 
+Turns an old iPad, iPhone or Android device into a Stream Deck for a Windows PC, over home Wi-Fi.
 
-</td>
-</tr>
-</table>
+`Rust` `JavaScript` `Axum` `WebSocket` `WebView2`
 
+<br clear="both">
 
----
+## AI skills you can install
+
+- **[Bang-Humanizer](https://github.com/Lilkremxxxx/Bang-Skills/tree/main/skills/bang-humanizer)** rewrites AI-sounding text so it reads naturally, in English or Vietnamese.
+- **[Bang-Reviewer-Report](https://github.com/Lilkremxxxx/Bang-Skills/tree/main/skills/bang-reviewer-report)** checks, scores and corrects theses, reports and paper drafts.
+- **[Bang-process](https://github.com/Lilkremxxxx/Bang-Skills/tree/main/skills/bang-process)** takes a website, app or AI product from idea to maintenance in 11 stages.
+
+In Claude Code, send these one at a time:
+
+```
+/plugin marketplace add Lilkremxxxx/Bang-Skills
+/plugin install bang-skills@bang-skills
+```
+
+<details>
+<summary>Codex and Antigravity</summary>
+
+```sh
+# Codex
+codex plugin marketplace add Lilkremxxxx/Bang-Skills
+codex plugin add bang-skills@bang-skills
+
+# Antigravity
+agy plugin install https://github.com/Lilkremxxxx/Bang-Skills
+```
+
+</details>
+
+## Accepted papers
+
+- **IEEE COMNETSAT 2026**: FinSTAR-Data: An Auditable, Leakage-Resistant Multimodal Data Engineering Pipeline for Quantitative Finance in Emerging Markets
+- **BIOXPLORE 2026**: An Integrated Multi-Source Machine Learning Framework for Stroke Risk Prediction with Synthetic Energy Expenditure Estimation
+
+**Writing:** [FinSTAR](https://lilkremxxxx.github.io/blog/finstar) · [Stroke prediction](https://lilkremxxxx.github.io/blog/healthcare-stroke-prediction) · [Lung cancer inference](https://lilkremxxxx.github.io/blog/lung-cancer-aff-cpp-inference)
+
+## Toolbox
+
+**Programming** `Python` `C++` `SQL`
+
+**AI/ML** `PyTorch` `Hugging Face Transformers` `PEFT/LoRA` `Unsloth` `LightGBM` `scikit-learn`
+
+**LLM/Agents** `RAG` `LangGraph` `AI Agents` `Vector Search` `Prompt Engineering`
+
+**Data/CV** `Pandas` `NumPy` `Matplotlib` `MediaPipe`
+
+**Backend/Tools** `FastAPI` `PostgreSQL` `ScyllaDB` `Docker` `Git` `Linux` `n8n`
+
+## A year of contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating the squares of my GitHub contribution graph">
+</picture>
