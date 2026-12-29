@@ -43,7 +43,7 @@ AI mock interviews with LLM scoring.
 
 ### [Verba](https://github.com/Lilkremxxxx/Verba-AI-Meeting-Recognition)
 
-Turns meeting audio into an edited transcript, then a summary with decisions, tasks and deadlines.
+Turns meeting audio into a transcript you can edit, then a summary with decisions, tasks and deadlines.
 
 `Python` `FastAPI` `PostgreSQL` `PhoWhisper` `Gemini`
 
