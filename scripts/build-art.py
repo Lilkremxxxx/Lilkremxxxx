@@ -14,6 +14,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 OUT = Path(__file__).resolve().parent.parent / 'assets'
 INK, TEXT, TEXT2, LIME, LIME_INK, BLUE = '#0b0d10', '#eef1f5', '#c3cad5', '#bdff00', '#142000', '#3992ff'
+STEP, PERIOD = 22, 1012  # gap between dots and length of one wave, in px of the nearest row
 FONTS = {w: instantiateVariableFont(TTFont(sys.argv[1]), {'wght': w}) for w in (600, 800)}
 
 
@@ -32,24 +33,27 @@ def text(string, x, y, size, weight=600):
     return paths, x - start
 
 
-def attractor(cx, cy, size, frames=7, points=1700):
-    """The Lorenz curve from the portfolio, seen from angles that sway from left to right (played back and forth)."""
-    x, y, z, dt, curve = 0.1, 0.0, 20.0, 0.004, []
-    for i in range(1500 + points * 5):
-        x, y, z = x + 10 * (y - x) * dt, y + (x * (28 - z) - y) * dt, z + (x * y - 8 / 3 * z) * dt
-        if i >= 1500 and (i - 1500) % 5 == 0:
-            curve.append((x, y, z - 25))
-    views = []
-    for f in range(frames):
-        a = math.radians(-38 - 32 * math.cos(math.pi * f / (frames - 1)))
-        views.append('M' + ' '.join(
-            f'{cx + (px * math.cos(a) - py * math.sin(a)) * size:.1f} {cy - pz * size:.1f}' for px, py, pz in curve))
-    return views
+def wave(width, top, bottom, rise, rows=26):
+    """A field of dots in perspective. Each row slides by one full wave, so the loop has no visible seam."""
+    turn, out = 2 * math.pi, []
+    for r in range(rows):
+        depth = r / (rows - 1)                       # 0 = horizon, 1 = nearest row
+        scale = 0.3 + 0.7 * depth ** 1.5
+        y = top + (bottom - top) * (scale - 0.3) / 0.7
+        z = 3.4 / scale
+        half = width / 2 / scale
+        dots = []
+        for i in range(math.floor(-half / STEP) - 1, math.ceil((half + PERIOD) / STEP) + 2):
+            u = turn * i * STEP / PERIOD
+            height = 0.55 * math.sin(u + z * 0.9) + 0.3 * math.sin(2 * u - z * 1.3) + 0.15 * math.sin(3 * u + z * 2.1)
+            dots.append(f'M{i * STEP} {-height * rise:.0f}h.01')
+        out.append(f'<g transform="translate({width / 2} {y:.1f}) scale({scale:.3f})" opacity="{0.5 + 0.5 * depth:.2f}">'
+                   f'<g class="u" style="animation-delay:{-depth * 9:.2f}s"><path class="w" d="{"".join(dots)}"/></g></g>')
+    return ''.join(out)
 
 
-def hero(name, width, height, lines, title, body, curve, veil):
-    views = attractor(*curve)
-    turn = ''.join(f'{100 * i / (len(views) - 1):.2f}%{{d:path("{v}")}}' for i, v in enumerate(views))
+def hero(name, width, height, lines, title, body, field, veil):
+    rise = field[2]
     letters, order = [], 0
     for string, x, y in lines:
         for d in text(string, x, y, title, 800)[0]:
@@ -61,22 +65,18 @@ def hero(name, width, height, lines, title, body, curve, veil):
     dot_x, dot_y = body[-1][1] - 20, body[-1][2] - body[-1][3] * 0.34
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Nguyễn Nhật Bằng, AI Engineer">
 <style>
-#k{{animation:turn 18s linear infinite alternate}}
-.a{{fill:none;stroke-linecap:round;stroke-linejoin:round}}
-.p{{stroke-dasharray:.1 8.9;animation:flow 1.5s linear infinite}}
-.c{{stroke:{LIME};stroke-dasharray:180 9820;animation:run 26s linear infinite}}
-.c2{{animation-delay:-13s}}
+.w{{fill:none;stroke:url(#h);stroke-width:6.6;stroke-linecap:round;animation:slide 26s linear infinite}}
+.u{{animation:swell 4.5s ease-in-out infinite alternate}}
 .l,.s{{animation:rise .95s cubic-bezier(.16,1,.3,1) both}}
 .b{{animation:rise .95s 1.27s both,beat 2.6s 2.3s ease-in-out infinite}}
-@keyframes turn{{{turn}}}
-@keyframes flow{{to{{stroke-dashoffset:-9}}}}
-@keyframes run{{to{{stroke-dashoffset:-10000}}}}
+@keyframes slide{{to{{transform:translateX(-{PERIOD}px)}}}}
+@keyframes swell{{from{{transform:translateY(-16px)}}to{{transform:translateY(16px)}}}}
 @keyframes rise{{from{{opacity:0;transform:translateY(34px)}}}}
 @keyframes beat{{50%{{opacity:.35}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
 <defs>
-<path id="k" pathLength="10000" d="{views[0]}"/>
+<linearGradient id="h" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{-rise}" y2="{rise}"><stop offset=".08" stop-color="{LIME}"/><stop offset=".45" stop-color="#5aa8ff"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".5"/></linearGradient>
 <clipPath id="r"><rect width="{width}" height="{height}" rx="28"/></clipPath>
 <radialGradient id="g1" cx=".82" cy=".1" r=".75"><stop stop-color="{BLUE}" stop-opacity=".3"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
 <radialGradient id="g2" cx=".62" cy="1.1" r=".6"><stop stop-color="{LIME}" stop-opacity=".13"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></radialGradient>
@@ -86,12 +86,7 @@ def hero(name, width, height, lines, title, body, curve, veil):
 <rect width="{width}" height="{height}" fill="{INK}"/>
 <rect width="{width}" height="{height}" fill="url(#g1)"/>
 <rect width="{width}" height="{height}" fill="url(#g2)"/>
-<use href="#k" class="a" stroke="{BLUE}" stroke-opacity=".3"/>
-<use href="#k" class="a p" stroke="#a8c8ff" stroke-opacity=".85" stroke-width="2.2"/>
-<use href="#k" class="a c" stroke-opacity=".22" stroke-width="10"/>
-<use href="#k" class="a c" stroke-width="3"/>
-<use href="#k" class="a c c2" stroke-opacity=".22" stroke-width="10"/>
-<use href="#k" class="a c c2" stroke-width="3"/>
+{wave(width, *field)}
 <rect width="{width}" height="{height}" fill="url(#v)"/>
 <g fill="{TEXT}">{"".join(letters)}</g>
 {"".join(soft)}
@@ -116,10 +111,10 @@ def button(name, label, primary=False):
 ROLE, STATUS = 'AI Engineer', 'Available for new opportunities'
 hero('hero.svg', 1280, 460, [('Nguyễn', 64, 150), ('Nhật Bằng', 64, 256)], 106,
      [(ROLE, 68, 338, 36, 800, LIME), ('LLM systems, computer vision, speech and FastAPI services', 68, 378, 22, 600, TEXT2), (STATUS, 94, 416, 21, 600, TEXT2)],
-     (960, 236, 9.6), 'x1=".36" x2=".6"')
+     (150, 440, 92), 'x1=".42" x2=".72"')
 hero('hero-mobile.svg', 720, 800, [('Nguyễn', 48, 476), ('Nhật Bằng', 48, 592)], 116,
      [(ROLE, 52, 678, 46, 800, LIME), (STATUS, 84, 742, 33, 600, TEXT2)],
-     (360, 215, 8.2), 'x1="0" x2="0" y1=".6" y2=".4"')
+     (120, 400, 88), 'x1="0" x2="0" y1=".6" y2=".4"')
 button('portfolio', 'View portfolio', True)
 button('cv', 'CV (PDF)')
 button('linkedin', 'LinkedIn')
