@@ -50,7 +50,8 @@
             height: 100px;
           }
           .js-cup {
-            fill: transparent;
+            fill: #0276C6;
+            fill-opacity: .6;
             stroke: #0276C6;
           }
           .js-text {

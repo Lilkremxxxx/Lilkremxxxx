@@ -1,5 +1,5 @@
-# Draws the activity panel, the stats cards and the contribution snake, and stores them on the "output" branch (replaced on every run).
-name: Generate Snake
+# Draws the activity panel and the stats cards, and stores them on the "output" branch (replaced on every run).
+name: Update stats
 
 on:
   schedule:
@@ -37,14 +37,6 @@ jobs:
           path: dist/top-langs.svg
           token: ${{ github.token }}
           fail_on_error: true
-
-      - uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          # color_dots: the empty square first, then few to many contributions.
-          outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#1f6fe0&color_dots=#ebedf0,#cfe8a0,#9ccc3c,#6a9a10,#3f6200
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#3992ff&color_dots=#161b22,#2f4a00,#5a8000,#8cc000,#bdff00
 
       - uses: crazy-max/ghaction-github-pages@v5
         with:

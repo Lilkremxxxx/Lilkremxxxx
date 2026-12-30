@@ -50,7 +50,8 @@
             height: 100px;
           }
           .js-cup {
-            fill: transparent;
+            fill: #f7df1f;
+            fill-opacity: .75;
             stroke: #f7df1f;
           }
           .js-text {
@@ -96,5 +97,5 @@
         width="300"
         height="100"
       ></rect>
-      <text class="js-text" x="45" y="70" fill="white">JS</text>
+      <text class="js-text" x="45" y="70" fill="#1f1f1f">JS</text>
     </svg>
