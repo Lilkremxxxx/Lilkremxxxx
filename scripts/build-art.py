@@ -11,11 +11,16 @@ from brand import LIME, LIME_INK, TEXT, panel, path, text
 OUT = Path(__file__).resolve().parent.parent / 'assets'
 ICONS = json.loads(Path(__file__).with_name('icons.json').read_text())  # logos: simple-icons (CC0), line icons: lucide (ISC)
 PORTRAIT = 'data:image/webp;base64,' + base64.b64encode(Path(__file__).with_name('portrait.webp').read_bytes()).decode()
-SAGE, PINE = '#a9bfb0', '#1d2a24'  # one calm colour that sits well on GitHub's dark and light pages
+WATER, INK, STAR = '#2b6289', '#f3f8fb', '#cfe3ef'  # water: deep blue with white and silver, calm on GitHub's dark and light pages
 
 
-def hero(name, width, height, lines, portrait):
-    """The name rises letter by letter, then the portrait comes up from the bottom edge and keeps swaying a little."""
+def star(x, y, scale, delay):
+    return (f'<g transform="translate({x} {y}) scale({scale})"><path class="s" style="animation-delay:{delay}s" '
+            f'd="M0-10Q1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6 0-10Z"/></g>')
+
+
+def hero(name, width, height, lines, portrait, stars, dot):
+    """The name rises letter by letter, then the portrait comes up from the bottom edge and sways, with stars twinkling behind it."""
     out, order = [], 0
     for string, x, y, size, weight in lines[:2]:
         for d in text(string, x, y, size, weight)[0]:
@@ -24,11 +29,16 @@ def hero(name, width, height, lines, portrait):
     for i, (string, x, y, size, weight) in enumerate(lines[2:]):
         out.append(f'<path class="l" style="animation-delay:{0.85 + i * 0.14:.2f}s" d="{"".join(text(string, x, y, size, weight)[0])}"/>')
     x, y, w, h = portrait
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Nguyễn Nhật Bằng, AI Engineer">
+    dx, dy, dr = dot
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Nguyen Nhat Bang, AI Engineer">
 <style>
 .l{{animation:rise .95s cubic-bezier(.16,1,.3,1) both}}
 .up{{animation:up 1.3s .35s cubic-bezier(.16,1,.3,1) both}}
 .sway{{transform-origin:{x + w / 2}px {y + h}px;animation:sway 4.5s ease-in-out infinite alternate}}
+.s{{animation:twinkle 3.6s ease-in-out infinite}}
+.dot{{animation:blink 1.8s ease-in-out infinite}}
+@keyframes twinkle{{0%,to{{transform:scale(1)}}50%{{transform:scale(.55);opacity:.45}}}}
+@keyframes blink{{50%{{opacity:.2}}}}
 @keyframes rise{{from{{opacity:0;transform:translateY(34px)}}}}
 @keyframes up{{from{{transform:translateY({height - y}px)}}}}
 @keyframes sway{{from{{transform:rotate(-1.4deg)}}to{{transform:rotate(1.4deg)}}}}
@@ -36,8 +46,10 @@ def hero(name, width, height, lines, portrait):
 </style>
 <defs><clipPath id="r"><rect width="{width}" height="{height}" rx="28"/></clipPath></defs>
 <g clip-path="url(#r)">
-<rect width="{width}" height="{height}" fill="{SAGE}"/>
-<g fill="{PINE}">{"".join(out)}</g>
+<rect width="{width}" height="{height}" fill="{WATER}"/>
+<g fill="{INK}">{"".join(out)}</g>
+<g class="l" style="animation-delay:.99s"><circle class="dot" cx="{dx}" cy="{dy}" r="{dr}" fill="{INK}"/></g>
+<g fill="{STAR}">{"".join(star(*s) for s in stars)}</g>
 <g class="up"><image class="sway" href="{PORTRAIT}" x="{x}" y="{y}" width="{w}" height="{h}"/></g>
 </g>
 </svg>
@@ -96,10 +108,10 @@ def toolbox(name, width, pad, size, column):
 
 
 ROLE, STATUS = 'AI Engineer', 'Available for new opportunities'
-hero('hero.svg', 1280, 460, [('Nguyễn', 72, 160, 130, 'bold'), ('Nhật Bằng', 72, 296, 130, 'bold'), (ROLE, 76, 366, 36, 'bold'), (STATUS, 76, 412, 29, 'medium')],
-     (826, 14, 378, 470))
-hero('hero-mobile.svg', 720, 860, [('Nguyễn', 46, 142, 122, 'bold'), ('Nhật Bằng', 46, 270, 122, 'bold'), (ROLE, 50, 342, 46, 'bold'), (STATUS, 50, 398, 36, 'medium')],
-     (170, 420, 380, 473))
+hero('hero.svg', 1280, 460, [('Nguyen', 72, 160, 130, 'bold'), ('Nhat Bang', 72, 296, 130, 'bold'), (ROLE, 76, 366, 36, 'bold'), (STATUS, 104, 412, 29, 'medium')],
+     (826, 14, 378, 470), [(806, 128, 4.6, 0), (1208, 116, 5.2, 1.2), (1206, 336, 3.4, 2.1), (786, 318, 3, .7)], (85, 403, 9))
+hero('hero-mobile.svg', 720, 860, [('Nguyen', 46, 142, 122, 'bold'), ('Nhat Bang', 46, 270, 122, 'bold'), (ROLE, 50, 342, 46, 'bold'), (STATUS, 84, 398, 36, 'medium')],
+     (170, 420, 380, 473), [(118, 548, 5.4, 0), (606, 520, 7, 1.2), (612, 748, 4, 2.1), (104, 742, 3.6, .7)], (61, 387, 11))
 button('portfolio', 'View portfolio', True)
 button('cv', 'CV (PDF)')
 button('linkedin', 'LinkedIn')
