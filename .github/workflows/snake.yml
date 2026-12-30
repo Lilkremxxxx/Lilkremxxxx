@@ -1,9 +1,9 @@
-# Draws the contribution snake in the portfolio's colours and stores it on the "output" branch.
+# Draws the activity panel and the contribution snake, and stores both on the "output" branch (replaced on every run).
 name: Generate Snake
 
 on:
   schedule:
-    - cron: "17 1 * * *" # every day at 08:17 in Vietnam
+    - cron: "7,37 * * * *" # twice an hour; GitHub may start it late
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install fonttools==4.62.1
+          python scripts/activity.py "$GITHUB_REPOSITORY_OWNER" dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}

@@ -1,36 +1,16 @@
-"""Draws the README artwork (hero banner and link buttons) as self-contained SVG files.
+"""Draws the README artwork (hero banner, link buttons, toolbox) as self-contained SVG files.
 
-GitHub shows an SVG as a plain image, so it cannot load web fonts: every letter is drawn as an outline.
-Run: python3 scripts/build-art.py path/to/Nunito[wght].ttf   (needs: pip install fonttools)
+Run: python3 scripts/build-art.py   (needs: pip install fonttools)
 """
+import json
 import math
-import sys
 from pathlib import Path
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+from brand import BLUE, INK, LIME, LIME_INK, TEXT, TEXT2, panel, path, text
 
 OUT = Path(__file__).resolve().parent.parent / 'assets'
-INK, TEXT, TEXT2, LIME, LIME_INK, BLUE = '#0b0d10', '#eef1f5', '#c3cad5', '#bdff00', '#142000', '#3992ff'
+ICONS = json.loads(Path(__file__).with_name('icons.json').read_text())  # logos: simple-icons (CC0), line icons: lucide (ISC)
 STEP, PERIOD = 22, 1012  # gap between dots and length of one wave, in px of the nearest row
-FONTS = {w: instantiateVariableFont(TTFont(sys.argv[1]), {'wght': w}) for w in (600, 800)}
-
-
-def text(string, x, y, size, weight=600):
-    """Outlines of a string: (list of path data, one per letter; width)."""
-    font = FONTS[weight]
-    glyphs, cmap, scale = font.getGlyphSet(), font.getBestCmap(), size / font['head'].unitsPerEm
-    paths, start = [], x
-    for char in string:
-        glyph = glyphs[cmap[ord(char)]]
-        pen = SVGPathPen(glyphs, ntos=lambda n: f'{n:.1f}'.rstrip('0').rstrip('.'))
-        glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, x, y)))
-        if pen.getCommands():
-            paths.append(pen.getCommands())
-        x += glyph.width * scale
-    return paths, x - start
 
 
 def wave(width, top, bottom, rise, rows=26):
@@ -108,6 +88,46 @@ def button(name, label, primary=False):
         f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="21" fill="{fill}" stroke="{line}"/><path fill="{ink}" d="{d}"/></svg>\n')
 
 
+TOOLBOX = {
+    'Programming': [('Python', 'python', '#6aa9e0'), ('C++', 'cplusplus', '#5aa2e0'), ('SQL', 'sql', '#c792ea')],
+    'AI/ML': [('PyTorch', 'pytorch', '#ff6a45'), ('Hugging Face Transformers', 'huggingface', '#ffd21e'), ('PEFT/LoRA', 'peft', '#bdff00'),
+              ('Unsloth', 'unsloth', '#5fe0a0'), ('LightGBM', 'lightgbm', '#7ddc6a'), ('scikit-learn', 'scikitlearn', '#f7931e')],
+    'LLM/Agents': [('RAG', 'rag', '#7fc8ff'), ('LangGraph', 'langgraph', '#7fc8ff'), ('AI Agents', 'agents', '#bdff00'),
+                   ('Vector Search', 'vector', '#c792ea'), ('Prompt Engineering', 'prompt', '#ffb86b')],
+    'Data/CV': [('Pandas', 'pandas', '#a08cff'), ('NumPy', 'numpy', '#6fb7ff'), ('Matplotlib', 'matplotlib', '#ffb86b'), ('MediaPipe', 'mediapipe', '#35c4d6')],
+    'Backend/Tools': [('FastAPI', 'fastapi', '#1fc7b0'), ('PostgreSQL', 'postgresql', '#7f9cff'), ('ScyllaDB', 'scylladb', '#6cd5e7'),
+                      ('Docker', 'docker', '#6b9bff'), ('Git', 'git', '#ff6547'), ('Linux', 'linux', '#fcc624'), ('n8n', 'n8n', '#ff7a9c')],
+}
+
+
+def toolbox(name, width, pad, size, column):
+    """Groups of tools with their logos; a soft light passes over the chips. column = 0 puts the group name above its chips."""
+    high, gap, y, out = round(size * 2.1), round(size * .55), pad, []
+    for group, tools in TOOLBOX.items():
+        out.append(path(group, pad, y + (high * .5 + size * .36 if column else size), size * 1.08, 800, TEXT))
+        y += 0 if column else round(size * 1.75)
+        x = left = pad + column
+        for label, icon, color in tools:
+            wide = round(text(label, 0, 0, size, 800)[1] + size * 2.75)
+            if x + wide > width - pad:
+                x, y = left, y + high + gap
+            art, line = ICONS[icon][1], ICONS[icon][0] is None
+            mark = (f'<g fill="none" stroke="{color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{art}</g>' if line
+                    else f'<path fill="{color}" d="{art}"/>')
+            box = f'x="{x}" y="{y}" width="{wide}" height="{high}" rx="{high / 2}"'
+            out.append(f'<rect {box} fill="{color}" fill-opacity=".1" stroke="{color}" stroke-opacity=".4" stroke-width="1.5"/>'
+                       f'<rect {box} class="g" style="animation-delay:{x / width * 2.2 + y / 900:.2f}s" fill="{color}" fill-opacity=".16" stroke="{color}" stroke-width="2"/>'
+                       f'<g transform="translate({x + size * .75:.1f} {y + (high - size * 1.1) / 2:.1f}) scale({size * 1.1 / 24:.3f})">{mark}</g>'
+                       + path(label, x + size * 2.15, y + high / 2 + size * .35, size, 800, TEXT))
+            x += wide + gap
+        y += high + round(size * (.95 if column else 1.5))
+    height = y - round(size * (.95 if column else 1.5)) + pad
+    names = '; '.join(f'{g}: ' + ', '.join(t[0] for t in ts) for g, ts in TOOLBOX.items())
+    style = '.g{opacity:0;animation:glow 7s ease-in-out infinite}@keyframes glow{12%{opacity:1}30%,to{opacity:0}}'
+    (OUT / name).write_text(panel(width, height, names, style, '', ''.join(out)))
+    return names
+
+
 ROLE, STATUS = 'AI Engineer', 'Available for new opportunities'
 hero('hero.svg', 1280, 460, [('Nguyễn', 64, 150), ('Nhật Bằng', 64, 256)], 106,
      [(ROLE, 68, 338, 36, 800, LIME), ('LLM systems, computer vision, speech and FastAPI services', 68, 378, 22, 600, TEXT2), (STATUS, 94, 416, 21, 600, TEXT2)],
@@ -119,3 +139,5 @@ button('portfolio', 'View portfolio', True)
 button('cv', 'CV (PDF)')
 button('linkedin', 'LinkedIn')
 button('email', 'Email')
+toolbox('toolbox.svg', 1280, 44, 22, 196)
+print('README alt text:', toolbox('toolbox-mobile.svg', 720, 40, 33, 0))

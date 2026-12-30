@@ -95,17 +95,17 @@ agy plugin install https://github.com/Lilkremxxxx/Bang-Skills
 
 ## Toolbox
 
-**Programming** `Python` `C++` `SQL`
-
-**AI/ML** `PyTorch` `Hugging Face Transformers` `PEFT/LoRA` `Unsloth` `LightGBM` `scikit-learn`
-
-**LLM/Agents** `RAG` `LangGraph` `AI Agents` `Vector Search` `Prompt Engineering`
-
-**Data/CV** `Pandas` `NumPy` `Matplotlib` `MediaPipe`
-
-**Backend/Tools** `FastAPI` `PostgreSQL` `ScyllaDB` `Docker` `Git` `Linux` `n8n`
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/toolbox-mobile.svg">
+  <img src="assets/toolbox.svg" width="100%" alt="Programming: Python, C++, SQL. AI/ML: PyTorch, Hugging Face Transformers, PEFT/LoRA, Unsloth, LightGBM, scikit-learn. LLM/Agents: RAG, LangGraph, AI Agents, Vector Search, Prompt Engineering. Data/CV: Pandas, NumPy, Matplotlib, MediaPipe. Backend/Tools: FastAPI, PostgreSQL, ScyllaDB, Docker, Git, Linux, n8n.">
+</picture>
 
 ## A year of contributions
+
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/activity-mobile.svg">
+  <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/activity.svg" width="100%" alt="My commits and contributions over the last 12 months: totals, contributions per week and commits by public repository">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake-dark.svg">
