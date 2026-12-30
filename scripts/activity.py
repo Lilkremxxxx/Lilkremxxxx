@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
-from brand import BLUE, LIME, TEXT, TEXT2, panel, path, text
+from brand import BLUE, ACCENT, TEXT, TEXT2, panel, path, text
 
 QUERY = '''query($login: String!) { user(login: $login) { contributionsCollection {
   totalCommitContributions restrictedContributionsCount
@@ -58,7 +58,7 @@ def fit(string, size, room):
 def draw(s, now, width, pad, columns, big, small, chart, bars):
     """chart = (x, y, width, height) of the weekly bars; bars = (x, y, width) of the repository list."""
     out, order = [], 0
-    figures = [(s['total'], 'total contributions', LIME), (s['commits'], 'public commits', TEXT),
+    figures = [(s['total'], 'total contributions', ACCENT), (s['commits'], 'public commits', TEXT),
                (s['private'], 'private contributions', TEXT), (s['active'], 'active days', TEXT)]
     for i, (value, label, color) in enumerate(figures):
         x, y = pad + i % columns * (width - 2 * pad) / columns, pad + big * .8 + i // columns * big * 2
@@ -76,8 +76,8 @@ def draw(s, now, width, pad, columns, big, small, chart, bars):
         if count == peak and not marked:
             marked = True
             edge = left + step * .68
-            out.append(path(str(count), edge, base - tall - small * .4, small, 800, LIME, 'end') if i > len(s['weeks']) / 2
-                       else path(str(count), left, base - tall - small * .4, small, 800, LIME))
+            out.append(path(str(count), edge, base - tall - small * .4, small, 800, ACCENT, 'end') if i > len(s['weeks']) / 2
+                       else path(str(count), left, base - tall - small * .4, small, 800, ACCENT))
         name = datetime.fromisoformat(date).strftime('%b')
         if name != month:
             if order % 2 == 0 and left + small * 2 < x + wide:
@@ -92,15 +92,15 @@ def draw(s, now, width, pad, columns, big, small, chart, bars):
         room = wide - text(f'{count:,}', 0, 0, small, 800)[1] - small
         out += [path(fit(name, small, room), x, row, small, 800, TEXT2), path(f'{count:,}', x + wide, row, small, 800, TEXT, 'end'),
                 f'<rect x="{x}" y="{row + small * .5:.1f}" width="{wide}" height="{small * .36:.1f}" rx="{small * .18:.1f}" fill="#fff" fill-opacity=".08"/>',
-                f'<rect class="r" style="animation-delay:{.3 + i * .1:.1f}s" x="{x}" y="{row + small * .5:.1f}" width="{max(small * .36, wide * count / most):.1f}" height="{small * .36:.1f}" rx="{small * .18:.1f}" fill="{LIME}"/>']
+                f'<rect class="r" style="animation-delay:{.3 + i * .1:.1f}s" x="{x}" y="{row + small * .5:.1f}" width="{max(small * .36, wide * count / most):.1f}" height="{small * .36:.1f}" rx="{small * .18:.1f}" fill="{ACCENT}"/>']
 
     foot = max(base + small * 1.6, y + small * 2.3 + (len(s['repos']) - 1) * small * 2.35 + small) + small * 2.6
-    out += [f'<circle class="p" cx="{pad + small * .3:.1f}" cy="{foot - small * .34:.1f}" r="{small * .28:.1f}" fill="{LIME}"/>',
+    out += [f'<circle class="p" cx="{pad + small * .3:.1f}" cy="{foot - small * .34:.1f}" r="{small * .28:.1f}" fill="{ACCENT}"/>',
             path(f'Updated {now.day} {now:%b %Y, %H:%M} (UTC+7)', pad + small, foot, small)]
     label = f'{s["total"]:,} contributions in the last 12 months. ' + ', '.join(f'{n}: {c} commits' for n, c in s['repos'])
     style = ('.b,.r{transform-box:fill-box;animation:up .9s cubic-bezier(.16,1,.3,1) both}.b{transform-origin:bottom}.r{transform-origin:left;animation-name:grow}'
              '.p{animation:beat 2.6s ease-in-out infinite}@keyframes up{from{transform:scaleY(0)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes beat{50%{opacity:.35}}')
-    defs = (f'<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{top:.0f}" y2="{base:.0f}"><stop stop-color="{LIME}"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>')
+    defs = (f'<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{top:.0f}" y2="{base:.0f}"><stop stop-color="{ACCENT}"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>')
     return panel(width, round(foot + pad * .75), escape(label, quote=True), style, defs, ''.join(out))
 
 

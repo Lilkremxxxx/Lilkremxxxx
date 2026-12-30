@@ -6,7 +6,7 @@ import base64
 import json
 from pathlib import Path
 
-from brand import LIME, LIME_INK, TEXT, panel, path, text
+from brand import ACCENT, ACCENT_INK, TEXT, panel, path, text
 
 OUT = Path(__file__).resolve().parent.parent / 'assets'
 ICONS = json.loads(Path(__file__).with_name('icons.json').read_text())  # logos: simple-icons (CC0), line icons: lucide (ISC)
@@ -60,7 +60,7 @@ def hero(name, width, height, lines, portrait, stars, dot):
 def button(name, label, primary=False):
     size, height, pad = 17, 44, 22
     width = round(text(label, 0, 0, size, 800)[1] + pad * 2)
-    fill, ink, line = (LIME, LIME_INK, LIME) if primary else ('#181d25', TEXT, '#3a4350')
+    fill, ink, line = (ACCENT, ACCENT_INK, ACCENT) if primary else ('#181d25', TEXT, '#3a4350')
     d = ''.join(text(label, pad, 28, size, 800)[0])
     (OUT / f'btn-{name}.svg').write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
@@ -69,9 +69,9 @@ def button(name, label, primary=False):
 
 TOOLBOX = {
     'Programming': [('Python', 'python', '#6aa9e0'), ('C++', 'cplusplus', '#5aa2e0'), ('SQL', 'sql', '#c792ea')],
-    'AI/ML': [('PyTorch', 'pytorch', '#ff6a45'), ('Hugging Face Transformers', 'huggingface', '#ffd21e'), ('PEFT/LoRA', 'peft', '#bdff00'),
+    'AI/ML': [('PyTorch', 'pytorch', '#ff6a45'), ('Hugging Face Transformers', 'huggingface', '#ffd21e'), ('PEFT/LoRA', 'peft', '#9fd0ee'),
               ('Unsloth', 'unsloth', '#5fe0a0'), ('LightGBM', 'lightgbm', '#7ddc6a'), ('scikit-learn', 'scikitlearn', '#f7931e')],
-    'LLM/Agents': [('RAG', 'rag', '#7fc8ff'), ('LangGraph', 'langgraph', '#7fc8ff'), ('AI Agents', 'agents', '#bdff00'),
+    'LLM/Agents': [('RAG', 'rag', '#7fc8ff'), ('LangGraph', 'langgraph', '#7fc8ff'), ('AI Agents', 'agents', '#9fd0ee'),
                    ('Vector Search', 'vector', '#c792ea'), ('Prompt Engineering', 'prompt', '#ffb86b')],
     'Data/CV': [('Pandas', 'pandas', '#a08cff'), ('NumPy', 'numpy', '#6fb7ff'), ('Matplotlib', 'matplotlib', '#ffb86b'), ('MediaPipe', 'mediapipe', '#35c4d6')],
     'Backend/Tools': [('FastAPI', 'fastapi', '#1fc7b0'), ('PostgreSQL', 'postgresql', '#7f9cff'), ('ScyllaDB', 'scylladb', '#6cd5e7'),

@@ -26,14 +26,14 @@ jobs:
       - uses: stats-organization/github-readme-stats-action@v2.1.1 # maintained successor of anuraghazra/github-readme-stats
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=issues&line_height=29&card_width=420&custom_title=GitHub stats&bg_color=0b0d10&title_color=bdff00&icon_color=3992ff&text_color=c3cad5&border_color=2a313c&border_radius=14
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide=issues&line_height=29&card_width=420&custom_title=GitHub stats&bg_color=0b0d10&title_color=9fd0ee&icon_color=3992ff&text_color=c3cad5&border_color=2a313c&border_radius=14
           path: dist/stats.svg
           token: ${{ github.token }}
           fail_on_error: true
       - uses: stats-organization/github-readme-stats-action@v2.1.1
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&card_width=420&bg_color=0b0d10&title_color=bdff00&icon_color=3992ff&text_color=c3cad5&border_color=2a313c&border_radius=14
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&card_width=420&bg_color=0b0d10&title_color=9fd0ee&icon_color=3992ff&text_color=c3cad5&border_color=2a313c&border_radius=14
           path: dist/top-langs.svg
           token: ${{ github.token }}
           fail_on_error: true
