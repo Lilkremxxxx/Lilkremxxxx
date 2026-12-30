@@ -95,6 +95,16 @@ agy plugin install https://github.com/Lilkremxxxx/Bang-Skills
 
 ## Toolbox
 
+<p align="center">
+  <img src="assets/icons/python.svg" height="56" alt="Python"> &nbsp;&nbsp;
+  <img src="assets/icons/cpp.svg" height="56" alt="C++"> &nbsp;&nbsp;
+  <img src="assets/icons/ts.svg" height="56" alt="TypeScript"> &nbsp;&nbsp;
+  <img src="assets/icons/js.svg" height="56" alt="JavaScript"> &nbsp;&nbsp;
+  <img src="assets/icons/docker.svg" height="56" alt="Docker"> &nbsp;&nbsp;
+  <img src="assets/icons/github.svg" height="56" alt="GitHub"> &nbsp;&nbsp;
+  <img src="assets/icons/restapi.svg" height="56" alt="REST API">
+</p>
+
 <picture>
   <source media="(max-width: 600px)" srcset="assets/toolbox-mobile.svg">
   <img src="assets/toolbox.svg" width="100%" alt="Programming: Python, C++, SQL. AI/ML: PyTorch, Hugging Face Transformers, PEFT/LoRA, Unsloth, LightGBM, scikit-learn. LLM/Agents: RAG, LangGraph, AI Agents, Vector Search, Prompt Engineering. Data/CV: Pandas, NumPy, Matplotlib, MediaPipe. Backend/Tools: FastAPI, PostgreSQL, ScyllaDB, Docker, Git, Linux, n8n.">
@@ -102,10 +112,17 @@ agy plugin install https://github.com/Lilkremxxxx/Bang-Skills
 
 ## A year of contributions
 
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/activity-mobile.svg">
   <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/activity.svg" width="100%" alt="My commits and contributions over the last 12 months: totals, contributions per week and commits by public repository">
 </picture>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/stats.svg" width="418" alt="GitHub stats: stars, commits in the last year and pull requests">
+  <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/top-langs.svg" width="418" alt="The languages I use most on GitHub">
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake-dark.svg">
