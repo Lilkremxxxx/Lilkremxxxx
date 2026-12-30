@@ -26,7 +26,7 @@ Forecasts whether 48 HOSE stocks beat or lag the market over 5 sessions, with Vi
 
 <br clear="both">
 
-<a href="https://github.com/Lilkremxxxx/Invera-AI_Interview_Practice_Platform"><img src="assets/invera.webp" align="left" width="410" alt="Invera: a tablet and a phone showing a mock interview"></a>
+<a href="https://github.com/Lilkremxxxx/Invera-AI_Interview_Practice_Platform"><img src="assets/invera.webp" align="left" width="410" alt="Invera: a laptop on a desk running a mock interview, with handwritten notes and a microphone"></a>
 
 ### [Invera](https://github.com/Lilkremxxxx/Invera-AI_Interview_Practice_Platform)
 
@@ -39,7 +39,7 @@ AI mock interviews with LLM scoring.
 
 <br clear="both">
 
-<a href="https://github.com/Lilkremxxxx/Verba-AI-Meeting-Recognition"><img src="assets/verba.webp" align="left" width="410" alt="Verba: a tablet and a phone showing a meeting upload"></a>
+<a href="https://github.com/Lilkremxxxx/Verba-AI-Meeting-Recognition"><img src="assets/verba.webp" align="left" width="410" alt="Verba: a tablet showing an AI meeting summary with 15 decisions and 20 tasks"></a>
 
 ### [Verba](https://github.com/Lilkremxxxx/Verba-AI-Meeting-Recognition)
 
