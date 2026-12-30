@@ -59,32 +59,11 @@ Turns an old iPad, iPhone or Android device into a Stream Deck for a Windows PC,
 
 <br clear="both">
 
-## AI skills you can install
+## AI skills
 
 - **[Bang-Humanizer](https://github.com/Lilkremxxxx/Bang-Skills/tree/main/skills/bang-humanizer)** rewrites AI-sounding text so it reads naturally, in English or Vietnamese.
 - **[Bang-Reviewer-Report](https://github.com/Lilkremxxxx/Bang-Skills/tree/main/skills/bang-reviewer-report)** checks, scores and corrects theses, reports and paper drafts.
 - **[Bang-process](https://github.com/Lilkremxxxx/Bang-Skills/tree/main/skills/bang-process)** takes a website, app or AI product from idea to maintenance in 11 stages.
-
-In Claude Code, send these one at a time:
-
-```
-/plugin marketplace add Lilkremxxxx/Bang-Skills
-/plugin install bang-skills@bang-skills
-```
-
-<details>
-<summary>Codex and Antigravity</summary>
-
-```sh
-# Codex
-codex plugin marketplace add Lilkremxxxx/Bang-Skills
-codex plugin add bang-skills@bang-skills
-
-# Antigravity
-agy plugin install https://github.com/Lilkremxxxx/Bang-Skills
-```
-
-</details>
 
 ## Accepted papers
 
