@@ -123,8 +123,3 @@ agy plugin install https://github.com/Lilkremxxxx/Bang-Skills
   <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/stats.svg" width="418" alt="GitHub stats: stars, commits in the last year and pull requests">
   <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/top-langs.svg" width="418" alt="The languages I use most on GitHub">
 </p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Lilkremxxxx/Lilkremxxxx/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating the squares of my GitHub contribution graph">
-</picture>
