@@ -9,6 +9,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 INK, TEXT, TEXT2, LIME, LIME_INK, BLUE = '#0b0d10', '#eef1f5', '#c3cad5', '#bdff00', '#142000', '#3992ff'
 FONT = Path(__file__).with_name('Nunito.ttf')
 FONTS = {w: instantiateVariableFont(TTFont(FONT), {'wght': w}) for w in (600, 800)}
+FONTS |= {k: instantiateVariableFont(TTFont(FONT.with_name('Vollkorn.ttf')), {'wght': w}) for k, w in (('bold', 700), ('medium', 500))}  # the banner
 
 
 def text(string, x, y, size, weight=600):

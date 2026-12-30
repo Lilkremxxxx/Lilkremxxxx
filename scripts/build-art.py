@@ -2,77 +2,44 @@
 
 Run: python3 scripts/build-art.py   (needs: pip install fonttools)
 """
+import base64
 import json
-import math
 from pathlib import Path
 
-from brand import BLUE, INK, LIME, LIME_INK, TEXT, TEXT2, panel, path, text
+from brand import LIME, LIME_INK, TEXT, panel, path, text
 
 OUT = Path(__file__).resolve().parent.parent / 'assets'
 ICONS = json.loads(Path(__file__).with_name('icons.json').read_text())  # logos: simple-icons (CC0), line icons: lucide (ISC)
-STEP, PERIOD = 22, 1012  # gap between dots and length of one wave, in px of the nearest row
+PORTRAIT = 'data:image/webp;base64,' + base64.b64encode(Path(__file__).with_name('portrait.webp').read_bytes()).decode()
+SAGE, PINE = '#a9bfb0', '#1d2a24'  # one calm colour that sits well on GitHub's dark and light pages
 
 
-def wave(width, top, bottom, rise, rows=26):
-    """A field of dots in perspective. Each row slides by one full wave, so the loop has no visible seam."""
-    turn, out = 2 * math.pi, []
-    for r in range(rows):
-        depth = r / (rows - 1)                       # 0 = horizon, 1 = nearest row
-        scale = 0.3 + 0.7 * depth ** 1.5
-        y = top + (bottom - top) * (scale - 0.3) / 0.7
-        z = 3.4 / scale
-        half = width / 2 / scale
-        dots = []
-        for i in range(math.floor(-half / STEP) - 1, math.ceil((half + PERIOD) / STEP) + 2):
-            u = turn * i * STEP / PERIOD
-            height = 0.55 * math.sin(u + z * 0.9) + 0.3 * math.sin(2 * u - z * 1.3) + 0.15 * math.sin(3 * u + z * 2.1)
-            dots.append(f'M{i * STEP} {-height * rise:.0f}h.01')
-        out.append(f'<g transform="translate({width / 2} {y:.1f}) scale({scale:.3f})" opacity="{0.5 + 0.5 * depth:.2f}">'
-                   f'<g class="u" style="animation-delay:{-depth * 9:.2f}s"><path class="w" d="{"".join(dots)}"/></g></g>')
-    return ''.join(out)
-
-
-def hero(name, width, height, lines, title, body, field, veil):
-    rise = field[2]
-    letters, order = [], 0
-    for string, x, y in lines:
-        for d in text(string, x, y, title, 800)[0]:
-            letters.append(f'<path class="l" style="animation-delay:{0.15 + order * 0.045:.2f}s" d="{d}"/>')
+def hero(name, width, height, lines, portrait):
+    """The name rises letter by letter, then the portrait comes up from the bottom edge and keeps swaying a little."""
+    out, order = [], 0
+    for string, x, y, size, weight in lines[:2]:
+        for d in text(string, x, y, size, weight)[0]:
+            out.append(f'<path class="l" style="animation-delay:{0.15 + order * 0.045:.2f}s" d="{d}"/>')
             order += 1
-    soft = []
-    for i, (string, x, y, size, weight, fill) in enumerate(body):
-        soft.append(f'<path class="s" style="animation-delay:{0.85 + i * 0.14:.2f}s" fill="{fill}" d="{"".join(text(string, x, y, size, weight)[0])}"/>')
-    dot_x, dot_y = body[-1][1] - 20, body[-1][2] - body[-1][3] * 0.34
+    for i, (string, x, y, size, weight) in enumerate(lines[2:]):
+        out.append(f'<path class="l" style="animation-delay:{0.85 + i * 0.14:.2f}s" d="{"".join(text(string, x, y, size, weight)[0])}"/>')
+    x, y, w, h = portrait
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Nguyễn Nhật Bằng, AI Engineer">
 <style>
-.w{{fill:none;stroke:url(#h);stroke-width:6.6;stroke-linecap:round;animation:slide 26s linear infinite}}
-.u{{animation:swell 4.5s ease-in-out infinite alternate}}
-.l,.s{{animation:rise .95s cubic-bezier(.16,1,.3,1) both}}
-.b{{animation:rise .95s 1.27s both,beat 2.6s 2.3s ease-in-out infinite}}
-@keyframes slide{{to{{transform:translateX(-{PERIOD}px)}}}}
-@keyframes swell{{from{{transform:translateY(-16px)}}to{{transform:translateY(16px)}}}}
+.l{{animation:rise .95s cubic-bezier(.16,1,.3,1) both}}
+.up{{animation:up 1.3s .35s cubic-bezier(.16,1,.3,1) both}}
+.sway{{transform-origin:{x + w / 2}px {y + h}px;animation:sway 4.5s ease-in-out infinite alternate}}
 @keyframes rise{{from{{opacity:0;transform:translateY(34px)}}}}
-@keyframes beat{{50%{{opacity:.35}}}}
+@keyframes up{{from{{transform:translateY({height - y}px)}}}}
+@keyframes sway{{from{{transform:rotate(-1.4deg)}}to{{transform:rotate(1.4deg)}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
-<defs>
-<linearGradient id="h" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{-rise}" y2="{rise}"><stop offset=".08" stop-color="{LIME}"/><stop offset=".45" stop-color="#5aa8ff"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".5"/></linearGradient>
-<clipPath id="r"><rect width="{width}" height="{height}" rx="28"/></clipPath>
-<radialGradient id="g1" cx=".82" cy=".1" r=".75"><stop stop-color="{BLUE}" stop-opacity=".3"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
-<radialGradient id="g2" cx=".62" cy="1.1" r=".6"><stop stop-color="{LIME}" stop-opacity=".13"/><stop offset="1" stop-color="{LIME}" stop-opacity="0"/></radialGradient>
-<linearGradient id="v" {veil}><stop stop-color="{INK}" stop-opacity=".96"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></linearGradient>
-</defs>
+<defs><clipPath id="r"><rect width="{width}" height="{height}" rx="28"/></clipPath></defs>
 <g clip-path="url(#r)">
-<rect width="{width}" height="{height}" fill="{INK}"/>
-<rect width="{width}" height="{height}" fill="url(#g1)"/>
-<rect width="{width}" height="{height}" fill="url(#g2)"/>
-{wave(width, *field)}
-<rect width="{width}" height="{height}" fill="url(#v)"/>
-<g fill="{TEXT}">{"".join(letters)}</g>
-{"".join(soft)}
-<circle class="b" cx="{dot_x}" cy="{dot_y:.1f}" r="6" fill="{LIME}"/>
+<rect width="{width}" height="{height}" fill="{SAGE}"/>
+<g fill="{PINE}">{"".join(out)}</g>
+<g class="up"><image class="sway" href="{PORTRAIT}" x="{x}" y="{y}" width="{w}" height="{h}"/></g>
 </g>
-<rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="27.25" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
 </svg>
 '''
     (OUT / name).write_text(svg)
@@ -129,12 +96,10 @@ def toolbox(name, width, pad, size, column):
 
 
 ROLE, STATUS = 'AI Engineer', 'Available for new opportunities'
-hero('hero.svg', 1280, 460, [('Nguyễn', 64, 150), ('Nhật Bằng', 64, 256)], 106,
-     [(ROLE, 68, 338, 36, 800, LIME), ('LLM systems, computer vision, speech and FastAPI services', 68, 378, 22, 600, TEXT2), (STATUS, 94, 416, 21, 600, TEXT2)],
-     (150, 440, 92), 'x1=".42" x2=".72"')
-hero('hero-mobile.svg', 720, 800, [('Nguyễn', 48, 476), ('Nhật Bằng', 48, 592)], 116,
-     [(ROLE, 52, 678, 46, 800, LIME), (STATUS, 84, 742, 33, 600, TEXT2)],
-     (120, 400, 88), 'x1="0" x2="0" y1=".6" y2=".4"')
+hero('hero.svg', 1280, 460, [('Nguyễn', 72, 160, 130, 'bold'), ('Nhật Bằng', 72, 296, 130, 'bold'), (ROLE, 76, 366, 36, 'bold'), (STATUS, 76, 412, 29, 'medium')],
+     (826, 14, 378, 470))
+hero('hero-mobile.svg', 720, 860, [('Nguyễn', 46, 142, 122, 'bold'), ('Nhật Bằng', 46, 270, 122, 'bold'), (ROLE, 50, 342, 46, 'bold'), (STATUS, 50, 398, 36, 'medium')],
+     (170, 420, 380, 473))
 button('portfolio', 'View portfolio', True)
 button('cv', 'CV (PDF)')
 button('linkedin', 'LinkedIn')

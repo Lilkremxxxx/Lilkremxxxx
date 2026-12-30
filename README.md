@@ -1,7 +1,7 @@
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
-  <img src="assets/hero.svg" width="100%" alt="Nguyễn Nhật Bằng, AI Engineer. LLM systems, computer vision, speech and FastAPI services. Available for new opportunities.">
+  <img src="assets/hero.svg" width="100%" alt="Nguyễn Nhật Bằng, AI Engineer. Available for new opportunities.">
 </picture>
 </p>
 
